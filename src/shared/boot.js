@@ -214,7 +214,14 @@ export const actions = (links = {}, cls = "btn") => {
       ? `<a class="${cls} ${cls}-${kind}" href="${href}" target="_blank" rel="noopener noreferrer"><span>${label}</span><span aria-hidden="true">↗</span></a>`
       : `<span class="${cls} ${cls}-${kind} is-off" aria-disabled="true"><span>${missing}</span></span>`;
   const sponsor = links.sponsor ? `<a class="sponsor-link" href="${links.sponsor}" target="_blank" rel="noopener noreferrer">♥ Sponsor</a>` : "";
-  return `<div class="${cls}s">${one(links.live, b.live, b.liveMissing, "live")}${one(links.github, b.github, b.githubMissing, "code")}${sponsor}</div>`;
+  // Optional small links. An empty string is a placeholder: shown as "· soon", not linked.
+  const extra = [["blog", b.blog], ["bluesky", b.bluesky]]
+    .map(([key, label]) =>
+      links[key]
+        ? `<a class="aside-link" href="${links[key]}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
+        : links[key] === "" ? `<span class="aside-link">${label} · soon</span>` : "")
+    .join("");
+  return `<div class="${cls}s">${one(links.live, b.live, b.liveMissing, "live")}${one(links.github, b.github, b.githubMissing, "code")}${sponsor}${extra}</div>`;
 };
 
 /** <figure> + <img> with lazy loading. `veil` adds the face veil hook. */

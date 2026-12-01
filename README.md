@@ -30,8 +30,8 @@ Screenshots taken 19 November 2026 at 1440 × 900.
 ## What's inside
 
 - **Featured work:** Walkthru, TripVerse, SkyGuide AI, Neuron and Claimwise appear on each homepage, with a link to the complete collection.
-- **Projects:** a dedicated, filterable catalog of all 11 projects in all five themes. It includes the featured projects, plus Agent Peeps, Yap Chat, Scribb, KOE, Shiori and Forcaster. Categories cover AI, ML & search, Full-stack and Backend. Every project has an engineering case study, repository links and live links where available.
-- **Writing:** my articles on [Hashnode](https://zaxx-blog.hashnode.dev): [How I built the harness around a claim-policy AI agent in 3 days](https://zaxx-blog.hashnode.dev/how-i-built-the-harness-around-a-claim-policy-ai-agent-in-3-days-from-scratch) (the Claimwise agent) and the three-part *Why does JavaScript feel so absurd?* series.
+- **Projects:** a dedicated, filterable catalog of all 12 projects in all five themes. It includes the featured projects, plus QA Content Engine, Agent Peeps, Yap Chat, Scribb, KOE, Shiori and Forcaster. Categories cover AI, ML & search, Full-stack and Backend. Every project has an engineering case study, repository links and live links where available.
+- **Writing:** my articles on [Hashnode](https://zaxx-blog.hashnode.dev): [Building a Human-in-the-Loop AI Content Pipeline with FastAPI, Next.js and Postgres](https://zaxx-blog.hashnode.dev/building-a-human-in-the-loop-ai-content-pipeline-with-fastapi-next-js-and-postgres) (QA Content Engine), [How I built the harness around a claim-policy AI agent in 3 days](https://zaxx-blog.hashnode.dev/how-i-built-the-harness-around-a-claim-policy-ai-agent-in-3-days-from-scratch) (the Claimwise agent) and the three-part *Why does JavaScript feel so absurd?* series.
 - **About:** who I am, how I work, and what I'm currently going deep on.
 - **Contact:** email, socials, résumé and a message form.
 
@@ -63,6 +63,7 @@ Project options:
 
 - **Case media:** the first file in a project folder is the cover. WebP is served as-is, PNG/JPG are converted to WebP at build time, and `.mp4` files render as muted, looping clips with controls that play only while on screen.
 - **Links:** `links.live` and `links.github` become the case-page buttons. `links.sponsor` adds a small *Sponsor* link beside them and in the catalog row.
+- **Extra links:** `links.blog` and `links.bluesky` add small links beside the buttons. An empty string is a placeholder that shows as *· soon*.
 - **Live npm count:** a metric value of `<span data-npm="<package>" data-since="YYYY-MM-DD">fallback</span>` is replaced with the package's total npm downloads, fetched in the browser from npm's downloads API. The fallback stays if npm doesn't answer. Agent Peeps uses this.
 
 Writing entries take `title`, `date`, `read`, `topic` and `url`. Signal, Ledger and Dial show short labels: series posts set `part` (*Absurd JS — Part 2*), other posts set `short`.

@@ -40,7 +40,7 @@ export const content = {
   nav: { home: "Index", work: "Projects", about: "About", contact: "Contact", resume: "Résumé", back: "Back", next: "Next project", all: "All projects", highlights: "Engineering highlights" },
 
   // Case-page buttons. A project without a link shows the "missing" label, disabled.
-  buttons: { live: "Live site", github: "GitHub repo", liveMissing: "Live — runs locally", githubMissing: "Repo — private", resume: "Download résumé" },
+  buttons: { live: "Live site", github: "GitHub repo", liveMissing: "Live — runs locally", githubMissing: "Repo — private", resume: "Download résumé", blog: "Write-up on Hashnode", bluesky: "Bluesky" },
 
   hero: {
     tagline: "backends that hold up.",
@@ -291,6 +291,54 @@ export const content = {
       ],
       stack: ["React", "Vite", "Python", "FastAPI", "LangGraph", "Gemini", "PostgreSQL / Neon", "Vercel", "Render"],
       links: { live: "https://claimwise-sigma.vercel.app/", github: "https://github.com/watermelon588/Claimwise" },
+    },
+    {
+      slug: "qa-content-engine",
+      categories: ["ai", "development", "backend"],
+      title: "QA Content Engine",
+      year: "2026",
+      role: "AI content pipeline with expert review",
+      tagline: "AI drafts. A named expert approves. Every fact is sourced and dated.",
+      summary:
+        "A question-to-answer pipeline for GPU cloud buyers in India: official APIs collect questions, an LLM ranks and drafts from provider pricing pages, code verifies every quote, an expert approves through a two-lock link, and approved answers publish and go to Bluesky on a schedule. 90 offline API tests.",
+      overview:
+        "The GPU and cloud section of AI Atlas India, an independent guide to AI providers, answers the questions Indian business owners ask before they rent compute: what it costs, which provider, which GPU and where the data stays. Each page answers one real buying question. The engine finds those questions, drafts answers only from provider pages it is handed, and holds every draft until a person has checked each fact and an independent cloud engineer has approved it. It is plain code with a status column, not an agent framework: the order never changes, and the slowest steps are people.",
+      status: "Live at gpu.aiatlasindia.com with 3 expert-approved answers (1 Dec 2026), a sitemap in Search Console, GA4 on the public pages and an automated Bluesky account. Drafting runs on free LLM tiers.",
+      metrics: [
+        { value: "90", label: "offline API tests: no network, database or LLM" },
+        { value: "14", label: "provider pricing pages verified for drafting" },
+        { value: "20", label: "published-answer cap, enforced in code" },
+        { value: "₹0", label: "LLM bill: fallback across three free tiers" },
+      ],
+      highlights: [
+        "One table of allowed status moves for questions, drafts, posts and replies; any other move is a 409, so nothing reaches the public site without an expert's approval",
+        "Every fact must quote its source page word for word; a fact that fails is dropped with every sentence citing it, and uncited ₹, $ or % claims are deleted",
+        "One llm() over Gemini, Groq and OpenRouter through a single OpenAI client: 240 s per draft, 150 s per model, cut-off replies count as failures",
+        "Expert review needs two locks: a 256-bit one-time link stored only as a SHA-256 hash, and a personal code compared in constant time",
+        "GitHub Actions sends due Bluesky posts every 30 minutes; FOR UPDATE SKIP LOCKED stops overlapping runs from posting twice",
+        "Server-rendered pages with code-built JSON-LD, a sitemap, AI-crawler rules and llms.txt; GA4 runs on public pages only",
+        "A Next.js proxy counts 12 AI crawlers and 6 AI-assistant referrers per page per day, storing no IP address or user agent",
+      ],
+      sections: [
+        { kicker: "Who it's for", title: "Real buying questions, answered with sources.", body: "Readers are Indian business owners comparing GPU clouds before they rent: per-hour and monthly prices, Indian regions and data residency, which GPU fits a workload. The section follows the parent site's design system and rules: every provider fact links to the provider's own page with the date it was checked, criticism needs a source, and every page names the expert who approved it and says AI drafted it. Ten strong answers beat twenty thin ones, so publishing is capped at 20 in code." },
+        { kicker: "Architecture", title: "Four parts, one direction of trust.", body: "Next.js 16 on Vercel serves the public pages, a private admin desk and the expert's review page. FastAPI on Python 3.13 holds the logic, split by feature: questions, drafts, review, pages, social and stats. Neon Postgres holds all state in plain SQL through psycopg. GitHub Actions is the scheduler. The browser never calls FastAPI: Next.js calls it from the server with a bearer secret that never reaches the client, and Resend, Bluesky and the LLM providers sit behind the API." },
+        { kicker: "Pipeline", title: "A status column instead of an agent framework.", body: "Collect, rank, select, draft, check facts, expert review, publish, post, measure. The steps never change order and the slow ones take people hours or days, so workflow state is a status column and one small file lists every legal move. Drafting needs a pre-check, review needs a fresh link, publishing needs approved or edited. The rule that nothing publishes without an expert is a 409 on the server, not a hidden button." },
+        { kicker: "Collect & rank", title: "Official APIs, ranked by buying intent.", body: "Questions come only from the Stack Exchange and Hacker News search APIs, at most 20 new per run; a unique index on the source URL with ON CONFLICT DO NOTHING makes every run safe to repeat, and one failing source doesn't stop the other. An LLM scores each question from 0 to 10 as a buying question, stores a one-sentence reason and flags duplicates, 20 per call and at most five calls per run, committing after each batch. Its reply is untrusted: unknown IDs are ignored, scores are clamped and duplicate loops are broken." },
+        { kicker: "Provider pages", title: "The model only sees pages it was handed.", body: "A draft reads 1 to 4 provider pricing pages, picked from 14 checked pages (6 Indian clouds such as E2E Networks, Yotta and JarvisLabs, 8 global ones such as AWS, Google Cloud and RunPod) or typed in. Python's urllib and HTMLParser download them in parallel and strip them to visible text within a 60,000-character-per-page, 120,000-character total budget. Pricing drawn by JavaScript arrives as an empty shell, so under 300 characters fails loudly and asks for the page text to be pasted instead. Page text goes in as data inside source tags, with any closing tag stripped, so a page can't issue instructions." },
+        { kicker: "Grounding", title: "Code proves the quote exists; a person proves it fits.", body: "The model returns JSON: the answer, title, meta description, alt text, questions for the expert, and facts that each carry a claim, a supplied URL and an exact quote. Code checks every quote against its page, word for word with punctuation ignored. A failing fact is dropped with every sentence or table row that cites it, uncited prices and percentages go too, grouped markers like [5,14] are checked one by one, and no fact may be cited more than three times. A retry hears the exact rejection reason, at most three tries inside 240 seconds. JSON-LD is built by code. Then a person ticks each fact through a link that opens the source with the quote highlighted, because a real quote can still sit beside the wrong claim." },
+        { kicker: "Expert onboarding", title: "Ten minutes, no account, no app.", body: "Reviewers are independent cloud and DevOps engineers who agreed in writing to be named and aren't paid by any provider the section covers. Each received a short reviewer guide with screenshots of every step, a welcome email, and their personal code in a separate email. A review is: open the link, enter the code once, read everything that will be published, then approve, edit or reject and add first-hand advice. Edits never overwrite the AI's draft; a database view serves the expert's version where one exists, so the admin desk always shows before and after." },
+        { kicker: "Review security", title: "A forwarded email opens nothing.", body: "Each link carries a 256-bit token from secrets.token_urlsafe; the database stores only its SHA-256 hash, it expires in 14 days and sending a new link cancels the old one. The second lock is the assigned expert's personal code, kept in an environment variable and compared with hmac.compare_digest: a wrong code waits a second and returns 401, another expert's code returns 403. The decision saves only where no decision exists, so a link works once. Publishing locks the pages table before counting, so two clicks at 19 can't both publish a twentieth and twenty-first answer." },
+        { kicker: "Scheduling & Bluesky", title: "A row with a send time, and a cron that wakes it.", body: "The LLM drafts a post of at most 240 characters that may add no new facts; a person edits it and sets a time, which is just a Postgres row. A GitHub Actions cron calls /jobs/social every 30 minutes to send due posts, fetch replies and mentions, draft suggested answers and refresh post counts, and a daily 06:00 IST run collects and ranks new questions. Each due post is claimed with FOR UPDATE SKIP LOCKED. The Bluesky client is standard-library AT Protocol calls: link positions are counted in bytes, the account carries the bot self-label, and there is no follow, like, repost or message function at all, which a test enforces. Every reply waits for a person's approval." },
+        { kicker: "SEO & analytics", title: "Readable by search engines and AI crawlers.", body: "Public pages are server-rendered, with expert-reviewed titles, meta descriptions and alt text, code-built JSON-LD, a sitemap submitted in Google Search Console, a robots.txt that welcomes named AI crawlers, and an llms.txt index. GA4 loads only on public pages; the admin desk and review links are never tracked. A proxy recognises 12 AI crawlers by user agent and visits from ChatGPT, Perplexity, Gemini, Copilot and Claude by referrer or UTM tag, keeping a count per page per day. GA4 and Search Console exports, including the generative AI report, are uploaded as CSV; the LLM suggests up to three listed questions to answer next, and a person chooses." },
+        { kicker: "Operations", title: "Run it daily, and say what broke.", body: "The admin desk always shows the next step, every draft keeps a timeline and its versions, and a local copy of the database lets the whole flow run without touching live tables. The 90 API tests cover the status flow, the 20-answer cap, quote checks, review codes and Bluesky rules with no network, database or model. Things that broke in production are documented with their fixes: price pages drawn by JavaScript, a reasoning model that used its whole reply limit thinking, drafts killed by Vercel's 300-second limit, citation gaps, and a scheduler that never ran because one unquoted colon made the workflow YAML invalid. Next: a second-model check that each quote supports its sentence, drafts as background jobs, and questions from real Search Console queries." },
+      ],
+      stack: ["Python", "FastAPI", "Next.js 16", "TypeScript", "PostgreSQL / Neon", "Gemini · Groq · OpenRouter", "GitHub Actions", "Resend", "Bluesky (AT Protocol)", "GA4", "Search Console", "Vercel"],
+      links: {
+        live: "https://gpu.aiatlasindia.com",
+        github: "https://github.com/watermelon588/qa-content-pipeline",
+        blog: "https://zaxx-blog.hashnode.dev/building-a-human-in-the-loop-ai-content-pipeline-with-fastapi-next-js-and-postgres",
+        bluesky: "https://bsky.app/profile/watermelon588.bsky.social",
+      },
     },
     {
       slug: "agentpeeps",
@@ -603,6 +651,7 @@ export const content = {
   ],
 
   writing: [
+    { title: "Building a Human-in-the-Loop AI Content Pipeline with FastAPI, Next.js and Postgres", date: "Dec 2026", read: "16 min", topic: "Human-in-the-loop AI & QA Content Engine", short: "The QA Content Engine pipeline", url: "https://zaxx-blog.hashnode.dev/building-a-human-in-the-loop-ai-content-pipeline-with-fastapi-next-js-and-postgres" },
     { title: "How I built the harness around a claim-policy AI agent in 3 days from scratch", date: "Nov 2026", read: "17 min", topic: "Agent harnesses & Claimwise", short: "The Claimwise agent harness", url: "https://zaxx-blog.hashnode.dev/how-i-built-the-harness-around-a-claim-policy-ai-agent-in-3-days-from-scratch" },
     { title: "Why does JavaScript feel so absurd? — Part 1", part: 1, date: "Sep 2026", read: "11 min", topic: "Type coercion & IEEE 754", url: "https://zaxx-blog.hashnode.dev/why-does-javascript-feel-so-absurd-part-1" },
     { title: "Why does JavaScript feel so absurd? — Part 2", part: 2, date: "Sep 2026", read: "11 min", topic: "Functions, scope & composition", url: "https://zaxx-blog.hashnode.dev/why-does-javascript-feel-so-absurd-part-2" },
