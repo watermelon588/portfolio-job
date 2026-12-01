@@ -43,7 +43,7 @@ main { max-width: 74vw; padding-top: 10px; }
   right: 14px;
   z-index: 10;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   font-size: 12px;
 }
 .nav a { justify-self: start; padding: 0 3px; transition: background-color 0.3s; }
@@ -167,7 +167,7 @@ a.btn:hover { background: var(--ink); color: var(--bg); }
 
 @media (max-width: 860px) {
   main { max-width: none; padding-top: 52px; }
-  .nav { left: 0; right: 0; top: 0; padding: 12px 14px 8px; background: var(--bg); grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .nav { left: 0; right: 0; top: 0; padding: 12px 14px 8px; background: var(--bg); grid-template-columns: repeat(5, auto); justify-content: space-between; }
   .row, .row-link { grid-template-columns: 1fr; }
   .side { padding-top: 10px; }
   .strip ol, .facts, .photos, .gallery, .proof { grid-template-columns: 1fr 1fr; }

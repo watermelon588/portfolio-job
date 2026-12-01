@@ -32,7 +32,7 @@
 .case-browser label { display: grid; gap: 6px; min-width: 150px; }
 .case-browser select { font: inherit; color: var(--ink); background: var(--bg); min-height: 44px; max-width: 100%; border: 1px solid var(--line); padding: 8px 32px 8px 12px; }
 .p-work > .case-browser { margin-top: 64px; }
-[data-variant="paper"] .p-projects { max-width: none; }
+[data-variant="paper"] :is(.p-projects, .p-blog) { max-width: none; }
 [data-variant="ledger"] .catalog-heading h1 { text-transform: uppercase; font-variation-settings: "wdth" 62; font-weight: 200; }
 [data-variant="ledger"] .catalog-filters button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
 [data-variant="ledger"] .catalog-row { grid-template-columns: 1fr 1fr; }
@@ -43,16 +43,21 @@
 [data-variant="signal"] .catalog-row { grid-template-columns: 1fr 1fr; }
 [data-variant="signal"] .projects-more { margin-inline: clamp(16px, 8vw, 140px); }
 [data-variant="signal"] .case-browser { margin-inline: clamp(16px, 8vw, 140px); }
-[data-variant="blueprint"] .p-projects { padding-inline: clamp(16px, 4vw, 56px); }
+[data-variant="blueprint"] :is(.p-projects, .p-blog) { padding-inline: clamp(16px, 4vw, 56px); }
 [data-variant="blueprint"] .catalog-heading h1 { font-size: clamp(56px, 7vw, 104px); }
 [data-variant="blueprint"] .catalog-image { border: 1px solid var(--line); }
 [data-variant="blueprint"] .projects-more { margin-inline: 0; }
 [data-variant="blueprint"] .case-browser { margin-inline: clamp(16px, 4vw, 56px); }
 [data-variant="dial"] .catalog-heading h1 { font-weight: 200; }
 [data-variant="dial"] .catalog-copy h2 { font-size: clamp(36px, 4vw, 60px); }
+/* ---------- Blog page: the same heading and rows, with 16:10 post covers ---------- */
+.blog-list { margin-top: 48px; border-top: 1px solid var(--line); }
+.blog-row .catalog-image { aspect-ratio: 16 / 10; overflow: hidden; }
+.blog-row .catalog-image img { object-fit: cover; }
+.blog-row .catalog-summary code { font-family: var(--font-mono); font-size: 0.86em; }
 @media (max-width: 760px) {
   .project-catalog { padding-block: 64px; }
-  .catalog-tools { margin-top: 32px; }
+  .catalog-tools, .blog-list { margin-top: 32px; }
   .catalog-row, [data-variant="ledger"] .catalog-row, [data-variant="signal"] .catalog-row { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 32px; }
   [data-variant="ledger"] .catalog-image { order: 0; }
   .catalog-meta { font-size: 10px; }

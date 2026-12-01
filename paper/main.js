@@ -1,4 +1,5 @@
 import { projectsPage } from "../src/shared/projects.js";
+import { blogPage } from "../src/shared/blog.js";
 import { boot, gsap, SplitText, reduced, ext, actions, fig } from "../src/shared/boot.js";
 import { em } from "../src/config/content.js";
 import { cases, projectHref, imagesOf, thumbOf } from "../src/shared/data.js";
@@ -14,7 +15,7 @@ const header = ({ c, page }) => `
   <header class="top">
     <a href="./index.html" class="mark">${lower(c.person.name)}/</a>
     <nav aria-label="Pages">
-      ${[["projects.html", c.nav.work, "projects"], ["about.html", c.nav.about, "about"], ["contact.html", c.nav.contact, "contact"]]
+      ${[["projects.html", c.nav.work, "projects"], ["blog.html", c.nav.blog, "blog"], ["about.html", c.nav.about, "about"], ["contact.html", c.nav.contact, "contact"]]
         .map(([h, l, p]) => `<a href="./${h}" class="${page === p || (page === "work" && p === "projects") ? "accent" : ""}">${lower(l)}</a>`)
         .join("")}
     </nav>
@@ -250,7 +251,7 @@ const pages = {
 
 boot(
   "paper",
-  (ctx) => `${header(ctx)}<main class="p-${ctx.page}">${(ctx.page === "projects" ? projectsPage(ctx) : pages[ctx.page](ctx))}</main>${footer(ctx)}`,
+  (ctx) => `${header(ctx)}<main class="p-${ctx.page}">${({ projects: projectsPage, blog: blogPage }[ctx.page] ?? pages[ctx.page])(ctx)}</main>${footer(ctx)}`,
   () => {
     if (reduced || !document.querySelector(".name")) return;
     // Big words: letters rise from behind the hairline.

@@ -19,7 +19,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 export const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export { gsap, ScrollTrigger, SplitText };
 
-const TITLES = { index: null, projects: "Projects", about: "About", contact: "Contact" };
+const TITLES = { index: null, projects: "Projects", blog: "Blog", about: "About", contact: "Contact" };
 
 /**
  * Boot a variant page: apply its theme, load fonts, render, then wire motion.
@@ -31,7 +31,7 @@ export async function boot(key, render, after) {
   const root = document.documentElement;
   root.classList.add("is-loading");
   root.dataset.variant = key;
-  root.dataset.tone = t.media?.[page === "projects" ? "index" : page] ?? "color";
+  root.dataset.tone = t.media?.[["projects", "blog"].includes(page) ? "index" : page] ?? "color";
 
   for (const [k, v] of Object.entries(t.colors)) root.style.setProperty(`--${k}`, v);
   for (const k of ["display", "body", "mono"]) root.style.setProperty(`--font-${k}`, t.fonts[k]);

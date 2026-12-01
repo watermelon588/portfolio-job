@@ -37,7 +37,7 @@ export const content = {
     resume: docs.resume,
   },
 
-  nav: { home: "Index", work: "Projects", about: "About", contact: "Contact", resume: "Résumé", back: "Back", next: "Next project", all: "All projects", highlights: "Engineering highlights" },
+  nav: { home: "Index", work: "Projects", blog: "Blog", about: "About", contact: "Contact", resume: "Résumé", back: "Back", next: "Next project", all: "All projects", highlights: "Engineering highlights" },
 
   // Case-page buttons. A project without a link shows the "missing" label, disabled.
   buttons: { live: "Live site", github: "GitHub repo", liveMissing: "Live — runs locally", githubMissing: "Repo — private", resume: "Download résumé", blog: "Write-up on Hashnode", bluesky: "Bluesky" },
@@ -650,13 +650,27 @@ export const content = {
     { label: "Tooling", items: ["Git & GitHub", "Linux", "Docker", "Jenkins CI", "pytest", "Vitest"] },
   ],
 
+  // Writing: newest first. The About pages list these; the Blog page adds the cover (site-assets/blog/<url slug>.webp)
+  // and `excerpt`, the post's own opening sentences.
   writing: [
-    { title: "Building a Human-in-the-Loop AI Content Pipeline with FastAPI, Next.js and Postgres", date: "Dec 2026", read: "16 min", topic: "Human-in-the-loop AI & QA Content Engine", short: "The QA Content Engine pipeline", url: "https://zaxx-blog.hashnode.dev/building-a-human-in-the-loop-ai-content-pipeline-with-fastapi-next-js-and-postgres" },
-    { title: "How I built the harness around a claim-policy AI agent in 3 days from scratch", date: "Nov 2026", read: "17 min", topic: "Agent harnesses & Claimwise", short: "The Claimwise agent harness", url: "https://zaxx-blog.hashnode.dev/how-i-built-the-harness-around-a-claim-policy-ai-agent-in-3-days-from-scratch" },
-    { title: "Why does JavaScript feel so absurd? — Part 1", part: 1, date: "Sep 2026", read: "11 min", topic: "Type coercion & IEEE 754", url: "https://zaxx-blog.hashnode.dev/why-does-javascript-feel-so-absurd-part-1" },
-    { title: "Why does JavaScript feel so absurd? — Part 2", part: 2, date: "Sep 2026", read: "11 min", topic: "Functions, scope & composition", url: "https://zaxx-blog.hashnode.dev/why-does-javascript-feel-so-absurd-part-2" },
-    { title: "Why does JavaScript feel so absurd? — Part 3", part: 3, date: "Sep 2026", read: "12 min", topic: "Closures, TDZ & this", url: "https://zaxx-blog.hashnode.dev/why-does-javascript-feel-so-absurd-part-3" },
+    { title: "Building a Human-in-the-Loop AI Content Pipeline with FastAPI, Next.js and Postgres", date: "Dec 2026", read: "16 min", topic: "Human-in-the-loop AI & QA Content Engine", short: "The QA Content Engine pipeline", url: "https://zaxx-blog.hashnode.dev/building-a-human-in-the-loop-ai-content-pipeline-with-fastapi-next-js-and-postgres",
+      excerpt: "Calling a model is a small part of an AI content pipeline. Most of the engineering sits around that call: controlling what the model reads, verifying what it returns, keeping every request inside a serverless time limit, and ensuring nothing reaches the public without human approval." },
+    { title: "How I built the harness around a claim-policy AI agent in 3 days from scratch", date: "Nov 2026", read: "17 min", topic: "Agent harnesses & Claimwise", short: "The Claimwise agent harness", url: "https://zaxx-blog.hashnode.dev/how-i-built-the-harness-around-a-claim-policy-ai-agent-in-3-days-from-scratch",
+      excerpt: "Filing a health insurance claim looks like paperwork. It is really a long conversation between five parties who never talk to each other. This is the system I built to keep track of it." },
+    { title: "Why does JavaScript feel so absurd? — Part 1", part: 1, date: "Sep 2026", read: "11 min", topic: "Type coercion & IEEE 754", url: "https://zaxx-blog.hashnode.dev/why-does-javascript-feel-so-absurd-part-1",
+      excerpt: "Try answering these: `[] == false`, `0.1 + 0.2 === 0.3`, `typeof null`, `NaN === NaN`. Did not get at least one right? Happens! You, me, we both haven't spent enough time with JavaScript. Let's change that." },
+    { title: "Why does JavaScript feel so absurd? — Part 2", part: 2, date: "Sep 2026", read: "11 min", topic: "Functions, scope & composition", url: "https://zaxx-blog.hashnode.dev/why-does-javascript-feel-so-absurd-part-2",
+      excerpt: "If Part 1 was about JavaScript doing suspicious things with values, Part 2 is where we meet the thing that makes JavaScript feel like an actual programming language and, occasionally, like an orphan." },
+    { title: "Why does JavaScript feel so absurd? — Part 3", part: 3, date: "Sep 2026", read: "12 min", topic: "Closures, TDZ & this", url: "https://zaxx-blog.hashnode.dev/why-does-javascript-feel-so-absurd-part-3",
+      excerpt: "What is hoisting, really? The beginner explanation says JavaScript \"moves declarations to the top\". That is a useful first approximation, but technically it is too vague." },
   ],
+
+  // The Blog page (blog.html in every theme).
+  blog: {
+    title: "Blog",
+    intro: "Write-ups from building: agent harnesses, grounded AI pipelines, and the corners of JavaScript that surprise people. Published on Hashnode.",
+    read: "Read on Hashnode",
+  },
 
   socials: [
     { label: "GitHub", href: "https://github.com/watermelon588" },

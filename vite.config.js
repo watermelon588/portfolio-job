@@ -4,14 +4,14 @@ import { resolve } from "node:path";
 import { site } from "./src/config/site.js";
 
 export const variants = ["paper", "ledger", "signal", "blueprint", "dial"];
-const pages = ["index", "projects", "work", "about", "contact"];
+const pages = ["index", "projects", "blog", "work", "about", "contact"];
 
 // Emit real HTML metadata: social crawlers do not need to execute the app.
 const socialMetadata = {
   name: "portfolio-social-metadata",
   transformIndexHtml(_html, ctx) {
     const page = ctx.path.split("/").pop()?.replace(".html", "");
-    const label = { projects: "Projects", work: "Projects", about: "About", contact: "Contact" }[page];
+    const label = { projects: "Projects", blog: "Blog", work: "Projects", about: "About", contact: "Contact" }[page];
     const title = label ? `${label} — ${site.name}` : site.title;
     const image = new URL(site.image, site.origin).href;
     const meta = (kind, name, content) => ({ tag: "meta", attrs: { [kind]: name, content }, injectTo: "head" });

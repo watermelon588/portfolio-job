@@ -50,6 +50,12 @@ export const thumbnails = Object.fromEntries(
   Object.entries(thumbFiles).map(([path, url]) => [path.split("/").pop().replace(/\.[^.]+$/, ""), url])
 );
 
+/* ---------- blog covers: site-assets/blog/<post-url-slug>.webp, 1600 × 1000, shared by all themes ---------- */
+const coverFiles = import.meta.glob("../../site-assets/blog/*.webp", { eager: true, import: "default" });
+const covers = Object.fromEntries(Object.entries(coverFiles).map(([path, url]) => [path.split("/").pop().replace(/\.webp$/, ""), url]));
+/** Cover for a writing entry, matched by the last segment of its URL. */
+export const coverOf = (post) => covers[new URL(post.url).pathname.split("/").filter(Boolean).pop()];
+
 /* ---------- files ---------- */
 import resume from "../../site-assets/files/Rohit-Maity-Resume.pdf";
 

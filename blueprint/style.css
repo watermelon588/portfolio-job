@@ -7,6 +7,7 @@ sup { font-size: 0.55em; vertical-align: 0.7em; }
 .top, .grid { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 28px; padding-inline: clamp(16px, 4vw, 56px); }
 .top { padding-top: 30px; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.15; }
 .top > a { justify-self: start; align-self: start; }
+.top .pages { display: flex; flex-direction: column; align-items: flex-start; }
 .top .on { background-size: 100% 1px; }
 .who { display: flex; flex-direction: column; }
 .top .small { font-size: 12.5px; line-height: 1.4; margin-top: 6px; }
