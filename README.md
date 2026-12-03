@@ -6,7 +6,9 @@ I'm a backend & AI engineer (Python, FastAPI, Node.js, LangGraph). The site is d
 
 **Live:** [portfolio2-mu-inky.vercel.app](https://portfolio2-mu-inky.vercel.app) · **Repo:** [watermelon588/portfolio-job](https://github.com/watermelon588/portfolio-job)
 
-![The dice preloader landing on a theme](docs/screens/dice.webp)
+![01 · Paper: the hero with my portrait](docs/screens/paper.webp)
+
+**01 · Paper**: Swiss, lowercase, hairlines. The other four themes are below.
 
 ## Five themes, one portfolio
 
@@ -14,18 +16,20 @@ The same content is presented in five different designs. On each visit a die rol
 
 | | |
 |---|---|
-| ![Paper](docs/screens/paper.webp) | ![Ledger](docs/screens/ledger.webp) |
-| **01 · Paper**: Swiss, lowercase, hairlines | **02 · Ledger**: condensed type, project ledger |
-| ![Signal](docs/screens/signal.webp) | ![Blueprint](docs/screens/blueprint.webp) |
-| **03 · Signal**: dark, centred, one orange accent | **04 · Blueprint**: an all-blue CV layout |
-| ![Dial](docs/screens/dial.webp) | ![The Projects catalog](docs/screens/projects.webp) |
-| **05 · Dial**: serif and editorial | **Projects**: the filterable catalog, in every theme |
+| ![Ledger](docs/screens/ledger.webp) | ![Signal](docs/screens/signal.webp) |
+| **02 · Ledger**: condensed type, project ledger | **03 · Signal**: dark, centred, one orange accent |
+| ![Blueprint](docs/screens/blueprint.webp) | ![Dial](docs/screens/dial.webp) |
+| **04 · Blueprint**: an all-blue CV layout | **05 · Dial**: serif and editorial |
+| ![The Projects catalog](docs/screens/projects.webp) | ![The Blog page](docs/screens/blog.webp) |
+| **Projects**: the filterable catalog, in every theme | **Blog**: every Hashnode post with its cover, in every theme |
+
+![The dice preloader landing on a theme](docs/screens/dice.webp)
 
 ![The Agent Peeps case study in Signal](docs/screens/case.webp)
 
 **Case pages** carry the engineering behind each project: architecture, the hard problems, numbers backed by the repository, screenshots and demo clips.
 
-Screenshots taken 19 November 2026 at 1440 × 900.
+Hero screenshots taken 3 December 2026 at 1440 wide, after the entrance animations finish.
 
 ## What's inside
 
